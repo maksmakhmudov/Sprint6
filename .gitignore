@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+venv/
+env/
+allure_results/
+allure_report/
+*.log
+.DS_Store
+webdriver/
+geckodriver*
+chromedriver*
