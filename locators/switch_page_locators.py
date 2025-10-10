@@ -5,3 +5,4 @@ class SwitchPageLocators:
     dzen_logo = By.XPATH, '//*[contains(@class, "Header_LogoYandex")]'
     title_main_page = By.XPATH, '//*[contains(@class, "Home_Header")]'
     logo_dzen_main_page = By.XPATH, '//*[contains(@class, "header__logoLink")]'
+    PERSONAL_ACCOUNT_BUTTON = (By.XPATH, "//button[contains(text(), 'Личный Кабинет')]")

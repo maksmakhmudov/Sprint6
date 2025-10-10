@@ -16,8 +16,8 @@ class OrderPageLocators:
     title_order_rent = By.XPATH, '//div[text()="Про аренду"]'
     input_date_rent = By.XPATH, '//input[@placeholder = "* Когда привезти самокат"]'
     date_calendar_element = By.XPATH, '//*[contains(@class, "react-datepicker__day") and text()="{}"]'
-    input_count_rent_day = By.XPATH, '//div[@class="Dropdown-placeholder" and text()="* Срок аренды"]'
-    list_count_rent_day = By.XPATH, '//div[@class="Dropdown-option" and text()="{}"]'
+    input_count_rent_day = By.CLASS_NAME, 'Dropdown-control'  # ИЗМЕНЕНО - самый надежный вариант
+    list_count_rent_day = By.XPATH, '//div[@class="Dropdown-option" and text()="{}"]'  # ИЗМЕНЕНО
     checkbox_colour = By.XPATH, '//*[@id="{}"]'
     input_comment = By.XPATH, '//input[@placeholder = "Комментарий для курьера"]'
     button_back = By.XPATH, '//button[text()="Назад"]'
@@ -27,4 +27,3 @@ class OrderPageLocators:
     title_order_confirmation = By.XPATH, '//div[text()="Хотите оформить заказ?"]'
     button_order_confirmation = By.XPATH, '//button[text()="Да"]'
     title_order_add = By.XPATH, '//div[text()="Заказ оформлен"]'
-

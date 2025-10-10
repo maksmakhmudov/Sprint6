@@ -1,9 +1,9 @@
-from typing import Literal, LiteralString
 import allure
 import pytest
 
 from conftest import driver
-from data import comment, TestUrl
+from data import comment
+from urls import Urls
 from helpers import info_client, about_scooter_rent
 from locators.main_page_locators import MainPageLocators
 from pages.main_page import MainPage
@@ -16,9 +16,9 @@ class TestOrderPage:
                              [MainPageLocators.order_button_down,
                               MainPageLocators.order_button_up],
                              )
-    def test_created_order(self, driver, button: tuple[Literal['xpath'], LiteralString] | tuple[Literal['xpath'], LiteralString]):
+    def test_created_order(self, driver, button):
         main_page = MainPage(driver)
-        driver.get(TestUrl.MAIN_URL)
+        driver.get(Urls.MAIN_PAGE)
         main_page.accept_cookie()
         main_page.created_order(button)
         order_page = OrderPage(driver)
@@ -37,7 +37,3 @@ class TestOrderPage:
         order_page.click_button_order_finall()
         order_page.confirmation_order()
         assert 'Заказ оформлен' in order_page.check_accept_order()
-
-
-
-
